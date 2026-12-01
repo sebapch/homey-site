@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["WVS4YYTBCP.com.maltainmo.homey"],
+        "components": [
+          { "/": "/property/*", "comment": "Shared property listings open in the app" }
+        ]
+      }
+    ]
+  }
+}
