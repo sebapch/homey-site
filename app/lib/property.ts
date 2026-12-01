@@ -147,7 +147,25 @@ const PROPERTY_BUCKET_SEGMENT = '/storage/v1/object/public/property-images/';
 const JPG_SUFFIX = /\.jpe?g$/i;
 const VARIANT_SUFFIX = /__w\d+\.jpe?g$/i;
 
+/**
+ * image_urls is written by the listing owner. Only trust https URLs inside our
+ * own Supabase project's property-images bucket: anything else is never
+ * fetched server-side (no HEAD to arbitrary hosts) nor rendered or put in og:image.
+ */
+export function isOwnPropertyImage(url: string): boolean {
+  const origin = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  if (!origin) return false;
+  try {
+    const image = new URL(url);
+    return image.protocol === 'https:' && image.origin === new URL(origin).origin
+      && image.pathname.startsWith(PROPERTY_BUCKET_SEGMENT);
+  } catch {
+    return false;
+  }
+}
+
 export function variant1080Url(url: string): string | null {
+  if (!isOwnPropertyImage(url)) return null;
   const [base, query] = url.split('?');
   if (!base.includes(PROPERTY_BUCKET_SEGMENT)) return null;
   if (!JPG_SUFFIX.test(base) || VARIANT_SUFFIX.test(base)) return null;
@@ -157,7 +175,7 @@ export function variant1080Url(url: string): string | null {
 
 /** The 1080px variant when it exists, otherwise the original upload. */
 export async function primaryImageUrl(property: Pick<PublicProperty, 'image_urls'>): Promise<string | null> {
-  const original = property.image_urls?.find((url) => typeof url === 'string' && url.trim()) ?? null;
+  const original = property.image_urls?.find((url) => typeof url === 'string' && isOwnPropertyImage(url.trim()))?.trim() ?? null;
   if (!original) return null;
   const variant = variant1080Url(original);
   if (!variant) return original;
