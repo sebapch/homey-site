@@ -13,12 +13,7 @@ export const site = {
   email: 'heyhomeymlt@gmail.com',
   legalEmail: 'heyhomeymlt@gmail.com',
 
-  /**
-   * The app is not live in either store yet (Play Console loaded but not
-   * submitted; App Store Connect pending reviewer details). Set `live: true`
-   * and fill in `url` once each listing is published — the store buttons
-   * switch from "coming soon" to real links on their own.
-   */
+  /** Store buttons appear when the corresponding listing is public. */
   stores: {
     android: {
       live: false,
@@ -26,9 +21,8 @@ export const site = {
       url: 'https://play.google.com/store/apps/details?id=com.maltainmo.homey',
     },
     ios: {
-      live: false,
-      // Needs the numeric App Store id, available after the listing goes live.
-      url: '',
+      live: true,
+      url: 'https://apps.apple.com/mt/app/homey-real-estate-malta/id6776709789',
     },
   },
 } as const;

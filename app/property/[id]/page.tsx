@@ -144,7 +144,7 @@ export default async function PropertyPage({ params }: Props) {
             <>
               <p className="eyebrow">Get Homey</p>
               <h2>Don&rsquo;t have the app yet?</h2>
-              <p>Download Homey, then open this link again to land on the listing.</p>
+              <p>Get Homey to browse listings and contact advertisers.</p>
               <div className="cta-actions">
                 {ios.live && ios.url && (
                   <a className="btn btn-primary" href={ios.url}>Download on the App Store</a>
