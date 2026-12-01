@@ -11,3 +11,6 @@ CLAUDE.md
 # Local env values (see .env.example)
 .env
 .env*.local
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo
