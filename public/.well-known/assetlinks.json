@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.maltainmo.homey",
+      "sha256_cert_fingerprints": [
+        "F8:92:02:2A:DD:83:B3:2B:74:6D:67:5E:41:33:22:58:9A:97:6F:ED:D2:48:1F:04:77:19:80:AC:1B:40:50:68"
+      ]
+    }
+  }
+]
