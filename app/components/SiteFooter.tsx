@@ -14,7 +14,7 @@ export function SiteFooter() {
             <p>Buy, sell and rent property across Malta and Gozo.</p>
           </div>
 
-          <nav className="footer-links">
+          <nav className="footer-links" aria-label="Footer navigation">
             <Link href="/#how">How it works</Link>
             <Link href="/#owners">List a property</Link>
             <Link href="/#faq">FAQ</Link>

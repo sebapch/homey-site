@@ -9,12 +9,18 @@ export function SiteHeader() {
           Homey
         </Link>
 
-        <nav className="site-nav">
+        <nav className="site-nav" aria-label="Main navigation">
           <Link href="/#how">How it works</Link>
           <Link href="/#owners">For owners</Link>
           <Link href="/#faq">FAQ</Link>
-          <Link className="btn btn-primary btn-sm" href="/#get">Get the app</Link>
         </nav>
+
+        <Link className="btn btn-primary btn-sm header-download" href="/#get">
+          Get the app
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 4v12m-5-5 5 5 5-5M5 20h14" />
+          </svg>
+        </Link>
       </div>
     </header>
   );

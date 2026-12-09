@@ -17,7 +17,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="page">
+    <main className="page" id="main-content" tabIndex={-1}>
       <p className="updated">Last updated: September 21, 2026</p>
       <h1>Your Data at Homey</h1>
       <p className="intro">
@@ -99,6 +99,6 @@ export default function PrivacyPolicyPage() {
           Contact {site.email}
         </a>
       </div>
-    </div>
+    </main>
   );
 }

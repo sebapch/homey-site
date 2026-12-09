@@ -1,43 +1,52 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { AppStoreLinks } from './components/AppStoreLinks';
 import { site } from './site';
 
-const PLACES = ['Valletta', 'Sliema', "St Julian's", 'Gżira', 'Mosta', 'Mellieħa', 'Gozo'];
+const places = ['Valletta', 'Sliema', 'St Julian’s', 'Gżira', 'Mosta', 'Mellieħa', 'Gozo'];
 
-const FAQ = [
+const faq = [
   {
     q: 'Is Homey free?',
-    a: 'Yes. Browsing, listing and messaging are free. Homey does not take a commission from a sale or a let.',
+    a: 'Yes. Browsing, listing and messaging are free. Homey takes no commission from sales or lets.',
   },
   {
-    q: 'Can I download it now?',
-    a: 'Yes. Download Homey for iPhone from the App Store or for Android from Google Play.',
+    q: 'Where can I download Homey?',
+    a: 'Homey is available for iPhone on the App Store and for Android on Google Play.',
   },
   {
-    q: 'Who posts the properties?',
-    a: 'Owners and people handling a property directly. Always view the place, ask questions and do your own checks before paying anything.',
+    q: 'Who lists properties on Homey?',
+    a: 'Owners and people handling a property directly. View the property and make your own checks before paying a deposit or signing an agreement.',
   },
   {
     q: 'Which areas does Homey cover?',
-    a: 'Malta and Gozo. Browse listings by locality and explore nearby properties on the map.',
+    a: 'Homey covers Malta and Gozo. Browse by locality or use the map to see properties near the places you know.',
   },
 ];
 
-function SearchIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
-}
+const features = [
+  {
+    title: 'Search by what matters',
+    description: 'Filter by locality, budget and property type, or look around on the map.',
+    path: 'm20 20-4.2-4.2M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
+  },
+  {
+    title: 'Save a shortlist',
+    description: 'Keep the homes you like in one place so you can come back to them.',
+    path: 'M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z',
+  },
+  {
+    title: 'Message the person who listed it',
+    description: 'Ask about the deposit, confirm the details or arrange a viewing in the app.',
+    path: 'M21 11.5a8 8 0 0 1-8 8H8l-5 2 1.4-4.2A8 8 0 1 1 21 11.5Z',
+  },
+];
 
-function SaveIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" /></svg>;
-}
-
-function MessageIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12Z" /></svg>;
-}
-
-function CheckIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" /></svg>;
-}
+const ownerBenefits = [
+  'Add up to 20 property photos',
+  'Receive enquiries in Homey',
+  'Edit or remove your listing at any time',
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -55,7 +64,7 @@ const jsonLd = {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: FAQ.map(({ q, a }) => ({
+      mainEntity: faq.map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
@@ -66,119 +75,146 @@ const jsonLd = {
 
 export default function HomePage() {
   return (
-    <>
+    <main className="landing" id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <main>
-        <section className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">Property in Malta &amp; Gozo</p>
-              <h1>Find a place.<br />Talk to the <em>person.</em></h1>
-              <p className="hero-sub">
-                Homey lets you browse, save and message whoever listed the property. No commission
-                from Homey. Just the information you need to arrange a viewing.
-              </p>
-              <div className="hero-actions">
-                <AppStoreLinks />
-              </div>
-              <p className="hero-note">Free to use on iPhone and Android</p>
-            </div>
+      <section className="hero wrap" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" />
+            </svg>
+            Property in Malta &amp; Gozo
+          </p>
+          <h1 id="hero-title">Find your place <em>on the islands.</em></h1>
+          <p className="hero-intro">
+            Browse homes to buy or rent, save your favourites and message the person who listed them.
+          </p>
+          <AppStoreLinks />
+          <p className="hero-note">Free to browse, list and message</p>
+        </div>
 
-            <div className="hero-stage">
-              <div className="device">
-                <div className="device-screen">
-                  <img src="/screens/map.jpeg" alt="Homey showing properties on a map of Malta." width={720} height={1600} />
+        <figure className="hero-stage">
+          <Image
+            className="hero-photo"
+            src="/places/valletta.webp"
+            alt="Valletta’s limestone skyline across the harbour."
+            fill
+            sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1279px) 55vw, 678px"
+            preload
+          />
+          <div className="device hero-device">
+            <Image
+              src="/screens/explore.webp"
+              alt="Homey’s rental search showing a one-bedroom apartment in Għargħur."
+              width={600}
+              height={1271}
+              sizes="(max-width: 520px) 160px, (max-width: 1000px) 195px, 220px"
+              loading="eager"
+            />
+          </div>
+          <figcaption className="hero-caption">
+            <a href="https://commons.wikimedia.org/wiki/File:Valletta.jpg" aria-label="Valletta, Malta. Photograph by Briangotts, public domain.">
+              Valletta, Malta
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="localities wrap" aria-label="Areas covered">
+        <p>Across Malta &amp; Gozo</p>
+        <ul>
+          {places.map((place) => <li key={place}>{place}</li>)}
+        </ul>
+      </section>
+
+      <section className="feature-section" id="how" aria-labelledby="feature-title">
+        <div className="wrap feature-grid">
+          <div className="section-copy">
+            <p className="eyebrow">How it works</p>
+            <h2 id="feature-title">From first look to <em>first viewing.</em></h2>
+          </div>
+          <ul className="feature-list">
+            {features.map(({ title, description, path }) => (
+              <li key={title}>
+                <span className="feature-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </div>
-              </div>
-              <p className="shot-caption">A real Homey screen, not a mock-up.</p>
-            </div>
-          </div>
-        </section>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <section className="places" aria-label="Areas covered">
-          <div className="wrap places-inner">
-            <span className="places-label">Across the islands</span>
-            {PLACES.map((place) => <span className="place" key={place}>{place}</span>)}
+      <section className="owner-section wrap" id="owners" aria-labelledby="owner-title">
+        <div className="owner-stage">
+          <div className="device owner-device">
+            <Image src="/screens/list.jpeg" alt="Choosing whether a home is for sale or rent in Homey." width={720} height={1600} sizes="(max-width: 520px) 140px, 205px" />
           </div>
-        </section>
+          <div className="device owner-device">
+            <Image src="/screens/photos.jpeg" alt="The photo upload step when listing a home in Homey." width={720} height={1600} sizes="(max-width: 520px) 140px, 205px" />
+          </div>
+        </div>
+        <div className="section-copy owner-copy">
+          <p className="eyebrow">For owners</p>
+          <h2 id="owner-title">List it from <em>your phone.</em></h2>
+          <p>Add the details, upload your photos and pin the location. Publish your property for sale or to let anywhere in Malta or Gozo.</p>
+          <ul className="owner-benefits">
+            {ownerBenefits.map((benefit) => (
+              <li key={benefit}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10" /></svg>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+          <Link className="text-link" href="#get">
+            Get Homey to list a property <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
 
-        <section className="section" id="how">
-          <div className="wrap">
-            <div className="section-head">
-              <p className="eyebrow">How it works</p>
-              <div className="rule" />
-              <h2>Everything between search and viewing.</h2>
-              <p>No forms sent into the void. No waiting for someone to call you back.</p>
-            </div>
-            <div className="cards">
-              <article className="card">
-                <div className="card-icon"><SearchIcon /></div><p className="card-number">01</p>
-                <h3>Search properly</h3><p>Filter by locality, price, size and the details that matter to you.</p>
-              </article>
-              <article className="card">
-                <div className="card-icon"><SaveIcon /></div><p className="card-number">02</p>
-                <h3>Keep a shortlist</h3><p>Save the places worth revisiting without losing them in old messages.</p>
-              </article>
-              <article className="card">
-                <div className="card-icon"><MessageIcon /></div><p className="card-number">03</p>
-                <h3>Message directly</h3><p>Ask about the deposit, ground rent or viewing time in the same app.</p>
-              </article>
-            </div>
+      <section className="commission" aria-labelledby="commission-title">
+        <div className="wrap commission-grid">
+          <h2 id="commission-title">No commission.<br /><em>No hidden fees.</em></h2>
+          <div>
+            <p>Speak directly and agree the price, deposit and terms between you. Homey is free for buyers, renters and the people listing properties.</p>
+            <Link className="text-link" href="/terms">
+              Read the terms <span aria-hidden="true">↗</span>
+            </Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="owner-section" id="owners">
-          <div className="wrap split">
-            <div className="shots-pair" aria-label="The Homey property listing flow">
-              <div className="device"><div className="device-screen"><img src="/screens/list.jpeg" alt="Homey asking whether a property is for sale or rent." width={720} height={1600} /></div></div>
-              <div className="device"><div className="device-screen"><img src="/screens/photos.jpeg" alt="Adding property photos to a Homey listing." width={720} height={1600} /></div></div>
-            </div>
-            <div className="owner-copy">
-              <p className="eyebrow">Have a property?</p>
-              <div className="rule" />
-              <h2>List it from your phone.</h2>
-              <p className="owner-intro">Add the facts, upload your photos and drop a pin. People interested in the property message you directly.</p>
-              <ul className="privacy-list">
-                <li><CheckIcon /><span>Sell or rent anywhere in Malta and Gozo</span></li>
-                <li><CheckIcon /><span>Add up to 20 photos</span></li>
-                <li><CheckIcon /><span>Edit or remove the listing whenever you need</span></li>
-              </ul>
-            </div>
+      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+        <div className="wrap faq-grid">
+          <div className="section-copy">
+            <h2 id="faq-title">Frequently asked <em>questions.</em></h2>
           </div>
-        </section>
+          <div className="faq">
+            {faq.map(({ q, a }) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <section className="band">
-          <div className="wrap band-inner">
-            <p className="eyebrow">The simple bit</p>
-            <blockquote>No commission.<br /><span>No hidden fees.</span></blockquote>
-            <p>Homey introduces the people on each side of a property. The price, deposit and terms are agreed between you.</p>
-            <p className="band-meta">Homey is a marketplace, not a licensed estate agency. Do your own checks before any money moves. <Link href="/terms">Read the terms</Link></p>
+      <section className="wrap download-section" id="get" aria-labelledby="download-title">
+        <div className="download-panel">
+          <Image src="/brand/homey-icon-512.png" alt="" width={72} height={72} className="download-icon" />
+          <div>
+            <h2 id="download-title">Download Homey</h2>
+            <p>Browse or list a property in Malta and Gozo.</p>
           </div>
-        </section>
-
-        <section className="section faq-section" id="faq">
-          <div className="wrap faq-grid">
-            <div className="section-head">
-              <p className="eyebrow">Good to know</p><div className="rule" /><h2>Four straight answers.</h2>
-            </div>
-            <div className="faq">
-              {FAQ.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-            </div>
-          </div>
-        </section>
-
-        <section className="cta" id="get">
-          <div className="wrap">
-            <img src="/brand/homey-icon-512.png" alt="" width={78} height={78} />
-            <h2>Download Homey</h2>
-            <p>Browse properties in Malta and Gozo and contact the person who listed them.</p>
-            <div className="cta-actions">
-              <AppStoreLinks />
-            </div>
-          </div>
-        </section>
-      </main>
-    </>
+          <AppStoreLinks />
+        </div>
+      </section>
+    </main>
   );
 }

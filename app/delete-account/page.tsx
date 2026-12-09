@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <div className="page">
+    <main className="page" id="main-content" tabIndex={-1}>
       <h1>Delete Your Account</h1>
       <p className="intro">
         You can request deletion of your Homey account and all associated personal data at any
@@ -70,6 +70,6 @@ export default function DeleteAccountPage() {
           Email {site.email}
         </a>
       </div>
-    </div>
+    </main>
   );
 }

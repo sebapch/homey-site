@@ -102,7 +102,7 @@ export default async function PropertyPage({ params }: Props) {
   ].filter((fact): fact is { value: string; label: string } => fact !== null);
 
   return (
-    <main className="listing">
+    <main className="listing" id="main-content" tabIndex={-1}>
       <div className="wrap listing-grid">
         <div className="listing-photo">
           {image ? (
@@ -139,12 +139,10 @@ export default async function PropertyPage({ params }: Props) {
 
       <section className="cta listing-get" id="get">
         <div className="wrap">
-          <img src="/brand/homey-icon-512.png" alt="" width={78} height={78} />
+          <img className="cta-icon" src="/brand/homey-icon-512.png" alt="" width={78} height={78} />
           <h2>Download Homey</h2>
           <p>Get Homey to browse listings and contact advertisers.</p>
-          <div className="cta-actions">
-            <AppStoreLinks />
-          </div>
+          <AppStoreLinks />
         </div>
       </section>
     </main>

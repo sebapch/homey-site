@@ -4,8 +4,8 @@ The contract every page on this site follows. Change tokens here first, then in 
 
 ## 1. Position
 
-Homey is a property marketplace for **one island**. The site should feel local and
-physical, not like a generic SaaS landing page. Two anchors:
+Homey is a property marketplace for **Malta and Gozo**. The site draws on the
+local architecture, landscape and app identity.
 
 - **Malta limestone.** Buildings here are globigerina limestone — warm, sandy, sun-bleached.
   Every neutral on this site is warm. There is no cool gray, no slate, no zinc anywhere.
@@ -62,43 +62,37 @@ Three families, three jobs. Never mix jobs.
   Always tracked tight: `-0.03em` at display sizes.
 - **Instrument Sans** (400/500/600) — everything a person actually reads: body, nav, buttons,
   labels, FAQ. Poppins is too wide for paragraphs; this is the fix.
-- **Instrument Serif** (400 italic) — one job: the pull quote and the price line. Appears
-  three times on the whole site. It is the "this was designed by a person" signal.
+- **Instrument Serif** (400 italic) — accents in editorial headings and the listing price line.
 
 Scale (fluid, `clamp`): display `44 → 84px` · h2 `30 → 46px` · h3 `19px` · body `17px`
 · small `15px` · caption `13px`. Body line-height `1.62`, display `1.02`.
 
 ## 4. Layout
 
-- Content width `1160px`, prose width `680px`, gutter `24px`.
-- Vertical rhythm between sections: `clamp(88px, 11vw, 152px)`. Generous is the point.
-- Radii: `--r-sm 12px`, `--r 20px`, `--r-lg 28px`, phone frame `44px`, pills `999px`.
+- Landing, navigation and footer width `1296px`, listing width `1160px`, prose width `720px`.
+- Gutters are `24px` on desktop and `18px` up to `640px`. Section padding scales with the viewport.
+- Radii: `--r-sm 12px`, `--r 20px`, `--r-lg 28px`, pill buttons `999px`. Device frame radii scale with the screen.
 - Shadows are warm and low: `0 1px 2px rgba(28,25,23,.05), 0 12px 32px -12px rgba(28,25,23,.14)`.
   No blue-black shadows, no glow.
 
 ## 5. Signature mechanics
 
-The four things that carry the design. If a section has none of them, it is filler.
-
-1. **Real device frames.** Every screenshot is an actual screenshot of the shipping app,
-   cropped by CSS to hide the Android status bar and nav bar. Nothing is mocked or invented.
-2. **The hairline rule.** A 1px `--paper-3` line under each section eyebrow, with a 40px
-   coral segment at its left. Repeats across the page and ties it together.
-3. **Outlined numerals.** The "how it works" steps use large Poppins 800 numerals in
-   `--paper-3`, sitting behind the step title.
-4. **One dark band.** Exactly one `--sea` section (the no-commission statement). It is the
-   pause in the page; a second one would kill it.
+1. **Photography and real device screens.** The hero sets exploration in Valletta. The listing section shows the app’s owner flow.
+2. **Hairline dividers.** Use `--paper-3` to separate informational rows and a coral segment to mark the listing header.
+3. **One dark band.** The no-commission statement uses `--sea` with warm text and a light coral accent.
+4. **Official store badges.** Apple and Google badges use the same visible height, with the App Store first. Accessible names describe the download destination.
 
 ## 6. Assets
 
 Only real material ships:
 
 - `public/screens/*.jpeg` — real screenshots from `maltainmo/screenshots/`.
+- `public/screens/explore.webp` — the December 2026 Android release capture from `outputs/homey-store-20261207/captures/android/explore.png`, cropped to the app interface.
 - `public/brand/*` — the real app icon and logo lockup.
+- `public/brand/stores/` — badges from [Apple Marketing Tools](https://developer.apple.com/app-store/marketing/guidelines/) and [Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png). The Google badge’s outer transparent padding is trimmed to align the artwork.
+- `public/places/valletta.webp` — [Valletta skyline by Briangotts](https://commons.wikimedia.org/wiki/File:Valletta.jpg), released into the public domain. Resized and brightened for the site.
 - **Excluded on purpose:** the profile screenshot (`4.jpeg`), which shows a real user's
   email address. It must not appear on a public site.
-- No stock photography of Malta, because none is owned. Locality is carried by real
-  place names and the app's own map screen instead.
 
 ## 7. Copy rules
 

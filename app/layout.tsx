@@ -89,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${poppins.variable} ${instrumentSans.variable} ${instrumentSerif.variable}`}
     >
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
         {children}
         <SiteFooter />

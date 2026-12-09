@@ -17,7 +17,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function TermsPage() {
   return (
-    <div className="page">
+    <main className="page" id="main-content" tabIndex={-1}>
       <p className="updated">Last updated: March 18, 2026</p>
       <h1>Homey Agreement</h1>
       <p className="intro">
@@ -92,6 +92,6 @@ export default function TermsPage() {
           Contact {site.legalEmail}
         </a>
       </div>
-    </div>
+    </main>
   );
 }
