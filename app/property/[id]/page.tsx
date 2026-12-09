@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { anyStoreLive, notifyMailto, site } from '../../site';
+import { AppStoreLinks } from '../../components/AppStoreLinks';
+import { site } from '../../site';
 import {
   displayPlace,
   displayTitle,
@@ -89,7 +90,6 @@ export default async function PropertyPage({ params }: Props) {
   const image = await getImage(id);
   const description = excerpt(property.description, 420);
   const url = propertyUrl(property.id);
-  const { android, ios } = site.stores;
 
   const facts = [
     property.bedrooms != null
@@ -140,31 +140,11 @@ export default async function PropertyPage({ params }: Props) {
       <section className="cta listing-get" id="get">
         <div className="wrap">
           <img src="/brand/homey-icon-512.png" alt="" width={78} height={78} />
-          {anyStoreLive ? (
-            <>
-              <p className="eyebrow">Get Homey</p>
-              <h2>Don&rsquo;t have the app yet?</h2>
-              <p>Get Homey to browse listings and contact advertisers.</p>
-              <div className="cta-actions">
-                {ios.live && ios.url && (
-                  <a className="btn btn-primary" href={ios.url}>Download on the App Store</a>
-                )}
-                {android.live && (
-                  <a className="btn btn-primary" href={android.url}>Get it on Google Play</a>
-                )}
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="eyebrow">Launching soon</p>
-              <h2>Homey is coming to iPhone and Android.</h2>
-              <p>Email us and we will let you know when the app is live.</p>
-              <div className="cta-actions">
-                <a className="btn btn-primary" href={notifyMailto}>Let me know when it launches</a>
-                <a className="btn btn-ghost" href={`mailto:${site.email}`}>Ask us something</a>
-              </div>
-            </>
-          )}
+          <h2>Download Homey</h2>
+          <p>Get Homey to browse listings and contact advertisers.</p>
+          <div className="cta-actions">
+            <AppStoreLinks />
+          </div>
         </div>
       </section>
     </main>

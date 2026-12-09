@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { anyStoreLive, notifyMailto, site } from './site';
+import { AppStoreLinks } from './components/AppStoreLinks';
+import { site } from './site';
 
 const PLACES = ['Valletta', 'Sliema', "St Julian's", 'Gżira', 'Mosta', 'Mellieħa', 'Gozo'];
 
@@ -10,7 +11,7 @@ const FAQ = [
   },
   {
     q: 'Can I download it now?',
-    a: 'Not yet. Homey is going through the App Store and Google Play submission process. Email us if you would like to hear when it launches.',
+    a: 'Yes. Download Homey for iPhone from the App Store or for Android from Google Play.',
   },
   {
     q: 'Who posts the properties?',
@@ -48,6 +49,7 @@ const jsonLd = {
       operatingSystem: 'Android, iOS',
       description: 'A property app for Malta and Gozo. Browse, list and message directly.',
       url: site.url,
+      installUrl: Object.values(site.stores).map(({ url }) => url),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
       areaServed: { '@type': 'Country', name: 'Malta' },
     },
@@ -78,12 +80,9 @@ export default function HomePage() {
                 from Homey. Just the information you need to arrange a viewing.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href={anyStoreLive ? '#get' : notifyMailto}>
-                  {anyStoreLive ? 'Get the app' : 'Let me know when it launches'}
-                </a>
-                <a className="text-link" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+                <AppStoreLinks />
               </div>
-              <p className="hero-note">Free to use · Coming to iPhone and Android</p>
+              <p className="hero-note">Free to use on iPhone and Android</p>
             </div>
 
             <div className="hero-stage">
@@ -172,12 +171,10 @@ export default function HomePage() {
         <section className="cta" id="get">
           <div className="wrap">
             <img src="/brand/homey-icon-512.png" alt="" width={78} height={78} />
-            <p className="eyebrow">Launching soon</p>
-            <h2>Hear when Homey launches.</h2>
-            <p>Email us what you are looking for and we will let you know when the app is live.</p>
+            <h2>Download Homey</h2>
+            <p>Browse properties in Malta and Gozo and contact the person who listed them.</p>
             <div className="cta-actions">
-              <a className="btn btn-primary" href={notifyMailto}>Keep me posted</a>
-              <a className="btn btn-ghost" href={`mailto:${site.email}`}>Ask us something</a>
+              <AppStoreLinks />
             </div>
           </div>
         </section>

@@ -13,29 +13,14 @@ export const site = {
   email: 'heyhomeymlt@gmail.com',
   legalEmail: 'heyhomeymlt@gmail.com',
 
-  /** Store buttons appear when the corresponding listing is public. */
   stores: {
-    android: {
-      live: false,
-      // Predictable once published, from app.config.js `android.package`.
-      url: 'https://play.google.com/store/apps/details?id=com.maltainmo.homey',
-    },
     ios: {
-      live: true,
       url: 'https://apps.apple.com/mt/app/homey-real-estate-malta/id6776709789',
+      label: 'Download on the App Store',
+    },
+    android: {
+      url: 'https://play.google.com/store/apps/details?id=com.maltainmo.homey',
+      label: 'Get it on Google Play',
     },
   },
 } as const;
-
-export const notifyMailto =
-  `mailto:${site.email}` +
-  '?subject=' +
-  encodeURIComponent('Tell me when Homey launches') +
-  '&body=' +
-  encodeURIComponent(
-    "Hi — I'd like to know when Homey is available to download.\n\n" +
-      "I'm interested in: (renting / buying / listing a property)\n" +
-      'Locality: \n'
-  );
-
-export const anyStoreLive = site.stores.android.live || site.stores.ios.live;

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { anyStoreLive, notifyMailto } from '../site';
 
 export function SiteHeader() {
   return (
@@ -14,9 +13,7 @@ export function SiteHeader() {
           <Link href="/#how">How it works</Link>
           <Link href="/#owners">For owners</Link>
           <Link href="/#faq">FAQ</Link>
-          <a className="btn btn-primary btn-sm" href={anyStoreLive ? '/#get' : notifyMailto}>
-            {anyStoreLive ? 'Get the app' : 'Get notified'}
-          </a>
+          <Link className="btn btn-primary btn-sm" href="/#get">Get the app</Link>
         </nav>
       </div>
     </header>
