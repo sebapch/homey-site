@@ -5,7 +5,7 @@
 
 export const site = {
   name: 'Homey',
-  tagline: 'Buy, sell and rent property in Malta — direct with the person who listed it.',
+  tagline: 'Find your place in Malta & Gozo. Rent, buy or list a home.',
 
   /** Canonical origin for sitemap, robots and Open Graph. */
   url: 'https://www.homeyappmlt.com',

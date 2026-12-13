@@ -4,6 +4,7 @@ import { cache } from 'react';
 import { AppStoreLinks } from '../../components/AppStoreLinks';
 import { site } from '../../site';
 import {
+  displayListingPurpose,
   displayPlace,
   displayTitle,
   excerpt,
@@ -42,8 +43,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = displayTitle(property);
   const price = formatPrice(property);
   const place = property.city?.trim() || displayPlace(property);
-  const summary = [price, place].filter(Boolean).join(' · ');
-  const description = excerpt(property.description, 160) || `${summary} on Homey.`;
+  const purpose = property.is_short_stay ? displayListingPurpose(property) : null;
+  const summary = [purpose, price, place].filter(Boolean).join(' · ');
+  const copy = property.description?.trim();
+  const description = copy
+    ? excerpt(purpose ? `${summary}. ${copy}` : copy, 160)
+    : `${summary} on Homey.`;
   const image = await getImage(id);
   const url = propertyUrl(property.id);
   const images = image ? [{ url: image, alt: title }] : ['/brand/og-banner.png'];
@@ -114,7 +119,7 @@ export default async function PropertyPage({ params }: Props) {
 
         <div className="listing-copy">
           <p className="eyebrow">
-            {property.for_rent ? 'To rent' : 'For sale'} · {place}
+            {displayListingPurpose(property)} · {place}
           </p>
           <div className="rule" />
           <h1>{title}</h1>

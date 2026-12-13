@@ -35,6 +35,7 @@ export interface PublicProperty {
   price: number | null;
   type: string | null;
   for_rent: boolean | null;
+  is_short_stay?: boolean | null;
   status: string | null;
   bedrooms: number | null;
   bathrooms: number | null;
@@ -66,6 +67,13 @@ function supabaseConfig(): { url: string; key: string } | null {
   return url && key ? { url, key } : null;
 }
 
+async function missingShortStayColumn(response: Response): Promise<boolean> {
+  if (response.status !== 400) return false;
+  const error = await response.json().catch(() => null) as { code?: unknown; message?: unknown } | null;
+  return (error?.code === '42703' || error?.code === 'PGRST204')
+    && typeof error.message === 'string' && /\bis_short_stay\b/.test(error.message);
+}
+
 /**
  * The listing, or null when it does not exist, is not active, or Supabase is
  * not configured. Network and server errors throw so Next keeps serving the
@@ -79,15 +87,20 @@ export async function fetchPublicProperty(id: string): Promise<PublicProperty | 
     return null;
   }
 
-  const query = `select=${PUBLIC_COLUMNS}&id=eq.${encodeURIComponent(id)}&limit=1`;
-  const res = await fetch(`${config.url}/rest/v1/public_properties?${query}`, {
-    headers: {
-      apikey: config.key,
-      Authorization: `Bearer ${config.key}`,
-      Accept: 'application/json',
+  const request = (columns: string) => fetch(
+    `${config.url}/rest/v1/public_properties?select=${columns}&id=eq.${encodeURIComponent(id)}&limit=1`,
+    {
+      headers: {
+        apikey: config.key,
+        Authorization: `Bearer ${config.key}`,
+        Accept: 'application/json',
+        'X-Client-Info': 'homey-web/short-stays-v1',
+      },
+      next: { revalidate: PROPERTY_REVALIDATE_SECONDS, tags: [`property:${id}`] },
     },
-    next: { revalidate: PROPERTY_REVALIDATE_SECONDS, tags: [`property:${id}`] },
-  });
+  );
+  let res = await request(`${PUBLIC_COLUMNS},is_short_stay`);
+  if (!res.ok && await missingShortStayColumn(res)) res = await request(PUBLIC_COLUMNS);
   if (!res.ok) {
     throw new Error(`Supabase responded ${res.status} for property ${id}`);
   }
@@ -105,13 +118,22 @@ export async function fetchPublicProperty(id: string): Promise<PublicProperty | 
 const EUR = new Intl.NumberFormat('en-MT', {
   style: 'currency',
   currency: 'EUR',
-  maximumFractionDigits: 0,
+  minimumFractionDigits: 0, maximumFractionDigits: 2,
 });
 
-/** "€1,100 / month" for lets, "€480,000" for sales, null when there is no price. */
-export function formatPrice(property: Pick<PublicProperty, 'price' | 'for_rent'>): string | null {
+type ListingPurpose = Pick<PublicProperty, 'for_rent' | 'is_short_stay'>;
+
+export function displayListingPurpose(property: ListingPurpose): string {
+  if (property.is_short_stay) return 'Short stay';
+  return property.for_rent ? 'To rent' : 'For sale';
+}
+
+export function formatPrice(property: ListingPurpose & Pick<PublicProperty, 'price'>): string | null {
   if (typeof property.price !== 'number' || !Number.isFinite(property.price)) return null;
-  const amount = EUR.format(property.price);
+  const amount = (Number.isInteger(property.price) ? EUR : new Intl.NumberFormat('en-MT', {
+    style: 'currency', currency: 'EUR',
+  })).format(property.price);
+  if (property.is_short_stay) return `${amount} / night`;
   return property.for_rent ? `${amount} / month` : amount;
 }
 

@@ -15,6 +15,10 @@ const faq = [
     a: 'Homey is available for iPhone on the App Store and for Android on Google Play.',
   },
   {
+    q: 'How do Short Stays work?',
+    a: 'In app versions that support Short Stays, choose that category to see available listings. Enter your dates to check the nightly rate and total, then message the host. A request does not confirm a booking. Agree on the details and payment directly with the host.',
+  },
+  {
     q: 'Who lists properties on Homey?',
     a: 'Owners and people handling a property directly. View the property and make your own checks before paying a deposit or signing an agreement.',
   },
@@ -84,9 +88,9 @@ export default function HomePage() {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" />
             </svg>
-            Property in Malta &amp; Gozo
+            Rent, buy or list a home
           </p>
-          <h1 id="hero-title">Find your place <em>on the islands.</em></h1>
+          <h1 id="hero-title">Find your place <em>in Malta &amp; Gozo.</em></h1>
           <p className="hero-intro">
             Browse homes to buy or rent, save your favourites and message the person who listed them.
           </p>
@@ -105,10 +109,10 @@ export default function HomePage() {
           />
           <div className="device hero-device">
             <Image
-              src="/screens/explore.webp"
-              alt="Homey’s rental search showing a one-bedroom apartment in Għargħur."
-              width={600}
-              height={1271}
+              src="/screens/homey-buy.png"
+              alt="Homey showing a one-bedroom penthouse for sale in Għargħur."
+              width={1080}
+              height={2400}
               sizes="(max-width: 520px) 160px, (max-width: 1000px) 195px, 220px"
               loading="eager"
             />

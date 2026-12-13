@@ -18,7 +18,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function PrivacyPolicyPage() {
   return (
     <main className="page" id="main-content" tabIndex={-1}>
-      <p className="updated">Last updated: September 21, 2026</p>
+      <p className="updated">Last updated: 13 December 2026</p>
       <h1>Your Data at Homey</h1>
       <p className="intro">
         We value your trust. This policy explains what information we collect, how we use it,
@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
         We collect three types of information: (a) Information you provide, such as your name,
         email, and phone number when registering; (b) Content you create, like property listings
         and messages; and (c) Usage data, such as your interaction with the app and device
-        information.
+        information. On Android, we use Google Firebase Crashlytics to diagnose crashes and improve reliability. Reports include stack traces, app and device state, and installation identifiers. These help us identify affected versions and measure the impact of a crash.
       </Section>
 
       <Section title="2. How We Use Your Information">
@@ -56,8 +56,8 @@ export default function PrivacyPolicyPage() {
 
       <Section title="4. Data Sharing and Disclosure">
         We don&apos;t sell your personal data. We use service providers including Supabase for
-        accounts and storage, Mapbox for maps and address search, and Expo and Apple for push
-        notifications. Other users can see the listing details and profile information you choose
+        accounts and storage, Mapbox for maps and address search, Expo and Apple for push
+        notifications, and Google Firebase for Android crash reports. Other users can see the listing details and profile information you choose
         to publish and the messages you send them. We may disclose data when required by law.
       </Section>
 
