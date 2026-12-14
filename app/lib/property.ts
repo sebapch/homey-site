@@ -9,8 +9,8 @@
 
 import { site } from '../site';
 
-/** Same revalidation window as the page, in seconds. */
-export const PROPERTY_REVALIDATE_SECONDS = 300;
+/** Cache only whether a photo variant exists, never listing visibility. */
+const PHOTO_VARIANT_REVALIDATE_SECONDS = 300;
 
 const PUBLIC_COLUMNS = [
   'id',
@@ -75,20 +75,18 @@ async function missingShortStayColumn(response: Response): Promise<boolean> {
 }
 
 /**
- * The listing, or null when it does not exist, is not active, or Supabase is
- * not configured. Network and server errors throw so Next keeps serving the
- * last good version instead of caching a 404.
+ * Only a missing or inactive listing counts as not found. Let the route's
+ * retry boundary handle configuration and network failures.
  */
 export async function fetchPublicProperty(id: string): Promise<PublicProperty | null> {
   if (!isPropertyId(id)) return null;
   const config = supabaseConfig();
   if (!config) {
-    console.error('[property] NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY are not set');
-    return null;
+    throw new Error('[property] Public listing service is not configured');
   }
 
   const request = (columns: string) => fetch(
-    `${config.url}/rest/v1/public_properties?select=${columns}&id=eq.${encodeURIComponent(id)}&limit=1`,
+    `${config.url}/rest/v1/public_properties?select=${columns}&id=eq.${encodeURIComponent(id)}&or=(status.eq.active,status.is.null)&limit=1`,
     {
       headers: {
         apikey: config.key,
@@ -96,7 +94,7 @@ export async function fetchPublicProperty(id: string): Promise<PublicProperty | 
         Accept: 'application/json',
         'X-Client-Info': 'homey-web/short-stays-v1',
       },
-      next: { revalidate: PROPERTY_REVALIDATE_SECONDS, tags: [`property:${id}`] },
+      cache: 'no-store',
     },
   );
   let res = await request(`${PUBLIC_COLUMNS},is_short_stay`);
@@ -204,7 +202,7 @@ export async function primaryImageUrl(property: Pick<PublicProperty, 'image_urls
   try {
     const res = await fetch(variant, {
       method: 'HEAD',
-      next: { revalidate: PROPERTY_REVALIDATE_SECONDS },
+      next: { revalidate: PHOTO_VARIANT_REVALIDATE_SECONDS },
     });
     return res.ok ? variant : original;
   } catch {

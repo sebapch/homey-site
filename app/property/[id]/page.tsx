@@ -16,13 +16,8 @@ import {
 } from '../../lib/property';
 import { OpenInAppButton } from './OpenInAppButton';
 
-/* ISR: rendered on first request, then refreshed at most every 5 minutes. */
-export const revalidate = 300;
-
-/* Nothing is prerendered at build time, so `next build` needs no Supabase access. */
-export function generateStaticParams(): { id: string }[] {
-  return [];
-}
+/* Check visibility on every new page or social preview request. */
+export const revalidate = 0;
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -35,7 +30,11 @@ const getImage = cache(async (id: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const property = await getProperty(id);
+  // The page reports backend failures through its retry boundary.
+  const property = await getProperty(id).catch(() => undefined);
+  if (property === undefined) {
+    return { title: 'Listing temporarily unavailable', robots: { index: false, follow: true } };
+  }
   if (!property) {
     return { title: 'Listing not found', robots: { index: false, follow: true } };
   }
